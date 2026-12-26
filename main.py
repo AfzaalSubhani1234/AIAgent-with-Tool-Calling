@@ -11,3 +11,12 @@ if not api_key:
 
 client=genai.Client(api_key=api_key)
 
+prompt=input("Enter the question is :")
+
+response=client.models.generate_content(
+         model='gemini-2.5-flash',
+         contents=prompt
+
+
+)
+print(response.text)
