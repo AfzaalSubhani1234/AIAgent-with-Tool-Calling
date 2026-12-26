@@ -1,6 +1,13 @@
 
 def calculator(a: float, b: float, operation: str):
+    """
+     Perform mathematical calculations.
 
+    Args:
+        a: First number.
+        b: Second number.
+        operation: add, subtract, multiply, or divide.
+    """
     if operation == "add":
         return a + b
 

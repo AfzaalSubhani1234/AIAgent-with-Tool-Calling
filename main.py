@@ -1,6 +1,7 @@
 import os 
 from dotenv import load_dotenv
 from google import genai
+from tools.calculator import calculator
 
 load_dotenv()
 
@@ -20,3 +21,7 @@ response=client.models.generate_content(
 
 )
 print(response.text)
+
+
+result=calculator(1,32,'add')
+print(result)
