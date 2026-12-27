@@ -29,3 +29,7 @@ calculator_declaration = types.FunctionDeclaration(
     }
 )
 print(calculator_declaration)
+
+calculator_tool = types.Tool(
+    function_declarations=[calculator_declaration]
+)
