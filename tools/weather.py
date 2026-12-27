@@ -8,10 +8,10 @@ load_dotenv()
 def get_weather(city: str):
 
     # Get API key
-    api_key = os.getenv("OPENWEATHER_API_KEY")
+    api_key = os.getenv("OPEN_WEATHER_API_KEY")
 
     if not api_key:
-        raise ValueError("OPENWEATHER_API_KEY not found")
+        raise ValueError("OPEN_WEATHER_API_KEY not found")
 
     # OpenWeather API endpoint
     url = "https://api.openweathermap.org/data/2.5/weather"
@@ -42,3 +42,5 @@ def get_weather(city: str):
         "description": data["weather"][0]["description"],
         "humidity": data["main"]["humidity"]
     }
+
+

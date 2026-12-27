@@ -1,11 +1,10 @@
-
 import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-
 from tools.calculator import calculator
-from agent.tool_schema import calculator_tool
+from tools.weather import get_weather
+from agent.tool_schema import calculator_tool, weather_tool
 
 
 # Load environment variables
@@ -30,7 +29,7 @@ response = client.models.generate_content(
     model="gemini-2.5-flash",
     contents=prompt,
     config={
-        "tools": [calculator_tool]
+        "tools": [calculator_tool, weather_tool]
     }
 )
 
@@ -40,11 +39,11 @@ function_calls = response.function_calls
 
 if function_calls:
 
-    print("\nGemini selected: CALCULATOR TOOL")
-
     function_responses = []
 
     for function_call in function_calls:
+
+        print("\nGemini selected tool:", function_call.name)
 
         if function_call.name == "calculator":
 
@@ -55,13 +54,28 @@ if function_calls:
 
             print("Calculator Result:", result)
 
-            # Send result back to Gemini
             function_responses.append(
                 types.Part.from_function_response(
                     name="calculator",
                     response={
                         "result": result
                     }
+                )
+            )
+
+        elif function_call.name == "get_weather":
+
+            arguments = function_call.args
+
+            # Execute Python weather function
+            result = get_weather(**arguments)
+
+            print("Weather Result:", result)
+
+            function_responses.append(
+                types.Part.from_function_response(
+                    name="get_weather",
+                    response=result
                 )
             )
 
@@ -79,7 +93,7 @@ if function_calls:
                 )
             ],
             config={
-                "tools": [calculator_tool]
+                "tools": [calculator_tool, weather_tool]
             }
         )
 
@@ -89,5 +103,3 @@ else:
 
     print("\nGemini selected: DIRECT AI RESPONSE")
     print("AI:", response.text)
-
-
